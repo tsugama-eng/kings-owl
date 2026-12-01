@@ -139,7 +139,7 @@
       align-items: center;
     }
 
-    /* 大きなフクロウ画像（画像だけがぴょこんと跳ねる設定） */
+    /* 大きなフクロウ画像（影なし・ぴょこんと跳ねるだけ） */
     .card-icon {
       width: 150px;
       height: 150px;
@@ -148,14 +148,12 @@
       border-radius: 20px;
       margin-bottom: 1rem;
       display: block;
-      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
-                  filter 0.28s ease;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    /* カードのどこかにカーソルが乗ったら、画像だけがぴょこんと跳ねる */
+    /* カードにカーソルが乗ったら、影なしで画像だけがぴょこんと跳ねる */
     .tool-card:hover .card-icon {
       transform: translateY(-10px) scale(1.06);
-      filter: drop-shadow(0 12px 14px rgba(15, 23, 42, 0.14));
     }
 
     /* カード全体をWebアプリへのリンクにする透明オーバーレイ */
