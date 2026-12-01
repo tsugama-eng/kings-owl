@@ -320,54 +320,50 @@
 
         <!-- MCHO-OWL -->
         <article class="tool-card">
-          <a href="https://sakura.ne.jp" target="_blank" rel="noopener" class="card-main-link">
-            <img src="https://sakura.ne.jp" alt="MCHO-OWL" class="card-icon" />
+          <a href="http://park.itc.u-tokyo.ac.jp/lgpr/mcho-owl/" target="_blank" rel="noopener" class="card-main-link">
+            <img src="mcho-owl.png" alt="MCHO-OWL" class="card-icon" />
             <h3 class="card-title">MCHO-OWL</h3>
             <p class="card-desc">
-              RNA-seq quantification &amp; variant calling<br />
-              RNA-seq定量・変異検出
+              RNA-seq Read Mapping &amp; Variant Calling
             </p>
           </a>
-          <a href="https://github.com" target="_blank" rel="noopener" class="github-link">GitHub</a>
+          <a href="https://github.com/tsugama-eng/mcho-owl" target="_blank" rel="noopener" class="github-link">GitHub</a>
         </article>
 
         <!-- DEAR-OWL -->
         <article class="tool-card">
-          <a href="https://u-tokyo.ac.jp" target="_blank" rel="noopener" class="card-main-link">
+          <a href="http://park.itc.u-tokyo.ac.jp/lgpr/deseq2/" target="_blank" rel="noopener" class="card-main-link">
             <img src="dear-owl.png" alt="DEAR-OWL" class="card-icon" />
             <h3 class="card-title">DEAR-OWL</h3>
             <p class="card-desc">
-              Differential expression analysis (DESeq2)<br />
-              遺伝子発現差分解析
+              Differential Expression Analysis
             </p>
           </a>
-          <a href="https://github.com" target="_blank" rel="noopener" class="github-link">GitHub</a>
+          <a href="https://github.com/kota200/DEAR-OWL" target="_blank" rel="noopener" class="github-link">GitHub</a>
         </article>
 
         <!-- MEAM-OWL -->
         <article class="tool-card">
-          <a href="https://github.io" target="_blank" rel="noopener" class="card-main-link">
-            <img src="https://github.ioMEAM-OWL.png" alt="MEAM-OWL" class="card-icon" />
+          <a href="https://tsugama-eng.github.io/meam-owl/" target="_blank" rel="noopener" class="card-main-link">
+            <img src="meam-owl.png" alt="MEAM-OWL" class="card-icon" />
             <h3 class="card-title">MEAM-OWL</h3>
             <p class="card-desc">
-              Motif enrichment &amp; sequence extraction<br />
-              配列モチーフ濃縮解析・配列抽出
+              Motif enrichment &amp; sequence extraction
             </p>
           </a>
-          <a href="https://github.com" target="_blank" rel="noopener" class="github-link">GitHub</a>
+          <a href="https://github.com/tsugama-eng/meam-owl" target="_blank" rel="noopener" class="github-link">GitHub</a>
         </article>
 
         <!-- GOATER-OWL -->
         <article class="tool-card">
-          <a href="https://sakura.ne.jp" target="_blank" rel="noopener" class="card-main-link">
-            <img src="https://sakura.ne.jpgoater-owl.png" alt="GOATER-OWL" class="card-icon" />
+          <a href="http://park.itc.u-tokyo.ac.jp/lgpr/goater-owl/" target="_blank" rel="noopener" class="card-main-link">
+            <img src="goater-owl.png" alt="GOATER-OWL" class="card-icon" />
             <h3 class="card-title">GOATER-OWL</h3>
             <p class="card-desc">
-              GO / PO / DO enrichment &amp; ortholog mapping<br />
-              機能エンリッチメント・オーソログ同定
+              GO and Any Term Enrichment &amp; Ortholog Mapping
             </p>
           </a>
-          <a href="https://github.com" target="_blank" rel="noopener" class="github-link">GitHub</a>
+          <a href="https://github.com/tsugama-eng/goater-owl" target="_blank" rel="noopener" class="github-link">GitHub</a>
         </article>
 
       </div>
@@ -380,7 +376,7 @@
 
       <div class="workflow-grid">
         <div class="step-box">
-          <div class="step-num">Step 1 · Mapping &amp; Variants</div>
+          <div class="step-num">Step 1 · Mapping &amp; Variant Calling</div>
           <h3>MCHO-OWL</h3>
           <p class="step-io">
             <strong>In:</strong> FASTQ + Reference FASTA/.chk<br />
@@ -389,7 +385,7 @@
         </div>
 
         <div class="step-box">
-          <div class="step-num">Step 2 · Differential Expression</div>
+          <div class="step-num">Step 2 · Differential Expression Analysis</div>
           <h3>DEAR-OWL</h3>
           <p class="step-io">
             <strong>In:</strong> Raw Count Matrix (or GExA Dataset)<br />
@@ -398,7 +394,7 @@
         </div>
 
         <div class="step-box">
-          <div class="step-num">Step 3A · Cis-Motif Enrichment</div>
+          <div class="step-num">Step 3A · Motif Enrichment</div>
           <h3>MEAM-OWL</h3>
           <p class="step-io">
             <strong>In:</strong> DEG List + Genome FASTA &amp; GFF3<br />
@@ -407,7 +403,7 @@
         </div>
 
         <div class="step-box">
-          <div class="step-num">Step 3B · Functional Enrichment</div>
+          <div class="step-num">Step 3B · Term Enrichment</div>
           <h3>GOATER-OWL</h3>
           <p class="step-io">
             <strong>In:</strong> DEG List / Score Matrix (+ FASTA via CHOMP)<br />
