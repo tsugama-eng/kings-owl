@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KINGS-OWL | Kaleidoscopically Integrated NGS Suite On the Web (Lite)</title>
+  <link rel="icon" type="image/png" href="https://sakura.ne.jp" />
+  <style>
+    :root {
+      --bg-color: #ffffff;
+      --surface-color: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+      --border-color: #e2e8f0;
+      --shadow-hover: 0 18px 30px -8px rgba(15, 23, 42, 0.12), 0 8px 12px -6px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Top Navigation Bar */
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.03em;
+      color: var(--text-main);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .lab-badge {
+      background: #f8fafc;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      font-size: 0.82rem;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+      background-color: #ffffff;
+    }
+
+    /* Hero Banner Section */
+    .hero {
+      background: #ffffff;
+      padding: 1.5rem 1rem 2.5rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-banner-img {
+      max-width: 680px;
+      width: 100%;
+      height: auto;
+      margin: 0 auto 1.25rem;
+      display: block;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* Tool Cards Grid (Borderless White Background + Bouncy Hover) */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 2rem 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .tool-card {
+      position: relative;
+      background: #ffffff;
+      border: none;
+      border-radius: 20px;
+      padding: 1.5rem 1.2rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      /* ぴょこんと跳ねるアニメーション */
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.28s ease;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: var(--shadow-hover);
+    }
+
+    /* カード全体をWebアプリへのリンクにする透明オーバーレイ */
+    .card-main-link {
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .card-main-link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      z-index: 1;
+    }
+
+    /* 大きなフクロウ画像 */
+    .card-icon {
+      width: 150px;
+      height: 150px;
+      object-fit: contain;
+      background: #ffffff;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.02em;
+    }
+
+    /* ごくシンプルな説明文 */
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 0.65rem;
+    }
+
+    /* 改行して配置するGitHubリンク（カード全体リンクより手前に配置） */
+    .github-link {
+      position: relative;
+      z-index: 2;
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .github-link:hover {
+      background-color: #f0f9ff;
+      color: var(--accent-dark);
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      background: #ffffff;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">🦉 KINGS-OWL</a>
+      <nav class="nav-links">
+        <a href="#tools">OWL Suite</a>
+        <a href="https://github.io" target="_blank" rel="noopener" class="lab-badge">
+          Tsugama Lab HP ↗
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="hero">
+      <img src="kings-owl.png" alt="KINGS-OWL: Kaleidoscopically Integrated NGS Suite On the Web (Lite)" class="hero-banner-img" />
+      <p class="hero-subtitle">
+        Serverless, privacy-first NGS &amp; functional genomics web tools powered by WebAssembly and WebR.
+      </p>
+    </section>
+
+    <!-- Borderless Bouncy OWL Cards -->
+    <section id="tools">
+      <div class="tools-grid">
+
+        <!-- MCHO-OWL -->
+        <article class="tool-card">
+          <a href="https://sakura.ne.jp" target="_blank" rel="noopener" class="card-main-link">
+            <img src="https://sakura.ne.jp" alt="MCHO-OWL" class="card-icon" />
+            <h3 class="card-title">MCHO-OWL</h3>
+            <p class="card-desc">
+              RNA-seq quantification &amp; variant calling<br />
+              RNA-seq定量・変異検出
+            </p>
+          </a>
+          <a href="https://github.com" target="_blank" rel="noopener" class="github-link">GitHub</a>
+        </article>
+
+        <!-- DEAR-OWL -->
+        <article class="tool-card">
+          <a href="https://u-tokyo.ac.jp" target="_blank" rel="noopener" class="card-main-link">
+            <img src="dear-owl.png" alt="DEAR-OWL" class="card-icon" />
+            <h3 class="card-title">DEAR-OWL</h3>
+            <p class="card-desc">
+              Differential expression analysis (DESeq2)<br />
+              遺伝子発現差分解析
+            </p>
+          </a>
+          <a href="https://github.com" target="_blank" rel="noopener" class="github-link">GitHub</a>
+        </article>
+
+        <!-- MEAM-OWL -->
+        <article class="tool-card">
+          <a href="https://github.io" target="_blank" rel="noopener" class="card-main-link">
+            <img src="https://github.ioMEAM-OWL.png" alt="MEAM-OWL" class="card-icon" />
+            <h3 class="card-title">MEAM-OWL</h3>
+            <p class="card-desc">
+              Motif enrichment &amp; sequence extraction<br />
+              配列モチーフ濃縮解析・配列抽出
+            </p>
+          </a>
+          <a href="https://github.com" target="_blank" rel="noopener" class="github-link">GitHub</a>
+        </article>
+
+        <!-- GOATER-OWL -->
+        <article class="tool-card">
+          <a href="https://sakura.ne.jp" target="_blank" rel="noopener" class="card-main-link">
+            <img src="https://sakura.ne.jpgoater-owl.png" alt="GOATER-OWL" class="card-icon" />
+            <h3 class="card-title">GOATER-OWL</h3>
+            <p class="card-desc">
+              GO / PO / DO enrichment &amp; ortholog mapping<br />
+              機能エンリッチメント・オーソログ同定
+            </p>
+          </a>
+          <a href="https://github.com" target="_blank" rel="noopener" class="github-link">GitHub</a>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      Developed by <a href="https://github.io" target="_blank" rel="noopener">Tsugama Lab (Plant Resource Genomics)</a>, The University of Tokyo.
+    </p>
+  </footer>
+
+</body>
+</html>
