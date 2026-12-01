@@ -210,7 +210,6 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      /* ぴょこんと跳ねるスプリング風のイージング */
       transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
                   box-shadow 0.28s ease,
                   border-color 0.28s ease;
@@ -352,66 +351,9 @@
   </header>
 
   <main>
-    <!-- Hero Section -->
-    <section class="hero">
-      <img src="kings-owl.png" alt="KINGS-OWL: Kaleidoscopically Integrated NGS Suite On the Web (Lite)" class="hero-banner-img" />
-      <p class="hero-subtitle">
-        A collection of serverless, privacy-first web applications powered by WebAssembly and WebR—enabling end-to-end RNA-seq quantification, variant calling, differential expression analysis, motif discovery, and functional enrichment directly in your browser.
-      </p>
-      <div class="pill-row">
-        <span class="pill">🔒 100% Client-Side Execution</span>
-        <span class="pill">⚡ WebAssembly &amp; WebR Powered</span>
-        <span class="pill">🧬 Zero Data Upload Required</span>
-      </div>
-    </section>
-
-    <!-- Data Flow / Workflow Section -->
-    <section id="workflow">
-      <h2 class="section-title">🔄 End-to-End Analysis Workflow</h2>
-      <p class="section-desc">Each OWL module operates independently or seamlessly chains together via standard TSV/FASTA/VCF files.</p>
-
-      <div class="workflow-grid">
-        <div class="step-box">
-          <div class="step-num">Step 1 · Mapping &amp; Variants</div>
-          <h3>MCHO-OWL</h3>
-          <p class="step-io">
-            <strong>In:</strong> FASTQ + Reference FASTA/.chk<br />
-            <strong>Out:</strong> Count/TPM Matrix (<code>.tsv</code>), Variants (<code>.vcf</code>)
-          </p>
-        </div>
-
-        <div class="step-box">
-          <div class="step-num">Step 2 · Differential Expression</div>
-          <h3>DEAR-OWL</h3>
-          <p class="step-io">
-            <strong>In:</strong> Raw Count Matrix (or GExA Dataset)<br />
-            <strong>Out:</strong> DEG List, Log2FC &amp; FDR Table, Plots
-          </p>
-        </div>
-
-        <div class="step-box">
-          <div class="step-num">Step 3A · Cis-Motif Enrichment</div>
-          <h3>MEAM-OWL</h3>
-          <p class="step-io">
-            <strong>In:</strong> DEG List + Genome FASTA &amp; GFF3<br />
-            <strong>Out:</strong> Enriched K-mer Motifs &amp; Violin Plots
-          </p>
-        </div>
-
-        <div class="step-box">
-          <div class="step-num">Step 3B · Functional Enrichment</div>
-          <h3>GOATER-OWL</h3>
-          <p class="step-io">
-            <strong>In:</strong> DEG List / Score Matrix (+ FASTA via CHOMP)<br />
-            <strong>Out:</strong> Enriched GO / PO / DO Terms &amp; Charts
-          </p>
-        </div>
-      </div>
-    </section>
-
     <!-- Tool Cards Section -->
     <section id="tools">
-      <h2 class="section-title">🦉 OWL Web Tools &amp; Platforms</h2>
+      <h2 class="section-title">OWL Web Tools &amp; Platforms</h2>
       <p class="section-desc">Launch any web application directly in your browser or inspect its source code on GitHub.</p>
 
       <div class="tools-grid">
@@ -528,6 +470,51 @@
         </article>
       </div>
     </section>
+    
+    <!-- Data Flow / Workflow Section -->
+    <section id="workflow">
+      <h2 class="section-title"> End-to-End Analysis Workflow</h2>
+      <p class="section-desc">Each OWL module operates independently or seamlessly chains together via standard TSV/FASTA/VCF files.</p>
+
+      <div class="workflow-grid">
+        <div class="step-box">
+          <div class="step-num">Step 1 · Mapping &amp; Variants</div>
+          <h3>MCHO-OWL</h3>
+          <p class="step-io">
+            <strong>In:</strong> FASTQ + Reference FASTA/.chk<br />
+            <strong>Out:</strong> Count/TPM Matrix (<code>.tsv</code>), Variants (<code>.vcf</code>)
+          </p>
+        </div>
+
+        <div class="step-box">
+          <div class="step-num">Step 2 · Differential Expression</div>
+          <h3>DEAR-OWL</h3>
+          <p class="step-io">
+            <strong>In:</strong> Raw Count Matrix (or GExA Dataset)<br />
+            <strong>Out:</strong> DEG List, Log2FC &amp; FDR Table, Plots
+          </p>
+        </div>
+
+        <div class="step-box">
+          <div class="step-num">Step 3A · Cis-Motif Enrichment</div>
+          <h3>MEAM-OWL</h3>
+          <p class="step-io">
+            <strong>In:</strong> DEG List + Genome FASTA &amp; GFF3<br />
+            <strong>Out:</strong> Enriched K-mer Motifs &amp; Violin Plots
+          </p>
+        </div>
+
+        <div class="step-box">
+          <div class="step-num">Step 3B · Functional Enrichment</div>
+          <h3>GOATER-OWL</h3>
+          <p class="step-io">
+            <strong>In:</strong> DEG List / Score Matrix (+ FASTA via CHOMP)<br />
+            <strong>Out:</strong> Enriched GO / PO / DO Terms &amp; Charts
+          </p>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer>
