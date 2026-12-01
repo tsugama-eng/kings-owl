@@ -2,9 +2,9 @@
 **Kaleidoscopically Integrated NGS Suite On the Web (Lite)**
 
 * Client-Side / WebAssembly & WebR / MIT License
-* **Portal Website:** [https://github.io](https://github.io)
+* **Portal Website:** [https://tsugama-eng.github.io/kings-owl/](https://tsugama-eng.github.io/kings-owl/)
 
-**KINGS-OWL** is the central portal for the **OWL Bioinformatics Suite** (serverless, privacy-first web applications by [Tsugama Lab](https://github.io), The University of Tokyo). Runs locally in the browser via WebAssembly and WebR.
+**KINGS-OWL** is the central portal for the **OWL Bioinformatics Suite** (serverless, privacy-first web applications by [Tsugama Lab](https://tsugama-eng.github.io/lgpr/), The University of Tokyo). Runs locally in the browser via WebAssembly and WebR.
 
 ---
 
