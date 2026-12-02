@@ -1,4 +1,9 @@
 # KINGS-OWL
+
+<p align="center">
+  <img src="./kings-owl.png" alt="KINGS-OWL logo" width="150">
+</p>
+
 **Kaleidoscopically Integrated NGS Suite On the Web (Lite)**
 
 * Client-Side / WebAssembly & WebR / MIT License
