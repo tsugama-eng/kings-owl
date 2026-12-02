@@ -1,8 +1,8 @@
-# KINGS-OWL
-
 <p align="center">
-  <img src="./kings-owl.png" alt="KINGS-OWL logo" width="150">
+  <img src="./kings-owl.png" alt="KINGS-OWL logo" width="225">
 </p>
+
+# KINGS-OWL
 
 **Kaleidoscopically Integrated NGS Suite On the Web (Lite)**
 
