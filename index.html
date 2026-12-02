@@ -96,6 +96,13 @@
       padding: 2.5rem 1.5rem 4rem;
     }
 
+    .title-logo {
+        height: 80px; /* タイトルの文字の高さ（h2）に自然になじむサイズ */
+        width: auto;  /* 縦横比を維持 */
+        object-fit: contain;
+        /* もしロゴ画像の背景が透明（透過PNG）ではない場合、ここで少し余白を調整できます */
+    }
+    
     /* Hero Banner Section */
     .hero {
       background: var(--surface-color);
